@@ -81,3 +81,4 @@ print(igor_account.secret_code)
 igor_account.secret_code = "qwerty1111"
 # код "qwerty" проходит проверку, поэтому последний print выполнится
 print(igor_account.secret_code)
+print(igor_account.get_secret_code())
