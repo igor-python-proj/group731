@@ -1,21 +1,12 @@
+from lessons.car import MyCar
+
 # Наследование
-# родительский класс, суперкласс, предок
-class Car:
-    def __init__(self, marka, color):
-        self.marka = marka
-        self.color = color
-
-    def drive_to(self, destination):
-        print(f"Машина марки {self.marka} едет в сторону {destination}")
-
-    def change_color(self, new_color):
-        self.color = new_color # меняется только у того объекта, через который вызвали метод
 
 # Дочерние классы, потомки, подклассы
 # Наследование: скобки после имени класса означают "взять всё от Car".
 # ElectroCar получает атрибуты marka, color и методы drive_to, change_color,
 # хотя сам их не описывает - код родителя не копируется, а переиспользуется
-class ElectroCar(Car):
+class ElectroCar(MyCar):
     # свой конструктор полностью заменяет родительский, а не дополняет его,
     # поэтому родительский __init__ приходится вызывать вручную
     def __init__(self, marka, color, battery=0):
@@ -47,24 +38,26 @@ class ElectroCar(Car):
 
 # SportCar ничего не меняет: pass означает "тело пустое";
 # конструктор и drive_to достались от Car по наследству
-class SportCar(Car):
+class SportCar(MyCar):
     pass
 
-tesla = ElectroCar("Tesla", "blue")
-print(tesla.marka, tesla.color, tesla.battery)
-tesla.drive_to("Бишкек")
-tesla.charge_battery()
-tesla.drive_to("Бишкек")
 
-# Полиморфизм: один и тот же вызов метода работает по-разному
-# в зависимости от того, объект какого класса его выполняет
-car1 = Car("Mercedes", "blue")
-ferrari = SportCar("Ferrari", "red")
+if __name__ == "__main__":
+    tesla = ElectroCar("Tesla", "blue")
+    print(tesla.marka, tesla.color, tesla.battery)
+    tesla.drive_to("Бишкек")
+    tesla.charge_battery()
+    tesla.drive_to("Бишкек")
 
-tesla.drive_to(destination="Каракол")
-car1.drive_to(destination="Каракол")
-ferrari.drive_to(destination="Каракол")
+    # Полиморфизм: один и тот же вызов метода работает по-разному
+    # в зависимости от того, объект какого класса его выполняет
+    car1 = MyCar("Mercedes", "blue")
+    ferrari = SportCar("Ferrari", "red")
 
-vehicles = [tesla, car1, ferrari]
-for v in vehicles:
-    v.drive_to("Каракол")
+    tesla.drive_to(destination="Каракол")
+    car1.drive_to(destination="Каракол")
+    ferrari.drive_to(destination="Каракол")
+
+    vehicles = [tesla, car1, ferrari]
+    for v in vehicles:
+        v.drive_to("Каракол")
