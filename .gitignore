@@ -2,5 +2,6 @@
 __pycache__/
 .venv/
 
-database.db
-database.sqlite
+*.db
+*.sqlite
+*.sqlite3
